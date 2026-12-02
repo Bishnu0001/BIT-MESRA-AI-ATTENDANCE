@@ -1,21 +1,13 @@
 import streamlit as st
 
 from src.screens.components.header import LOGO
-from src.screens.ui.base_layout import campus_photo
 
 
 def home_screen():
-    st.html(f"""
-        <style>
-            .stApp:has(.st-key-campus_welcome) {{
-                --welcome-photo: url("{campus_photo("campus-evening.jpg")}");
-            }}
-        </style>
-    """)
     with st.container(key="campus_welcome"):
         with st.container(key="welcome_intro", horizontal=True, vertical_alignment="center"):
             st.image(str(LOGO), width=72)
-            st.markdown("**Birla Institute of Technology, Mesra**\n\n# Attendance AI")
+            st.markdown("**Birla Institute of Technology, Mesra**\n\n# Automated AI Attendance System")
 
         students, teachers = st.columns(2, gap="medium")
         for column, role, icon, description in (

@@ -1,18 +1,17 @@
 import streamlit as st
 
-from src.screens.portal_welcome import home_screen
+from src.screens.attendance_home import home_screen
 from src.screens.teacher_screen import teacher_screen
 from src.screens.student_screen import student_screen 
 
 
 from src.screens.components.header import LOGO, masthead
-from src.screens.components.footer import creator_credit
 from src.screens.ui.base_layout import style_base_layout, style_portal_background
 
 
 def main():
     st.set_page_config(
-        page_title='BIT Mesra Attendance AI',
+        page_title='Automated AI Attendance System',
         layout='wide',
         page_icon=str(LOGO)
     )
@@ -33,7 +32,6 @@ def main():
         case None:
             home_screen()
 
-    creator_credit()
 
 
 main()
