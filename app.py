@@ -1,6 +1,6 @@
 import streamlit as st
 
-from src.screens.home_screen import home_screen
+from src.screens.welcome_screen import home_screen
 from src.screens.teacher_screen import teacher_screen
 from src.screens.student_screen import student_screen 
 
@@ -22,7 +22,7 @@ def main():
     style_base_layout()
     if st.session_state.login_type in ('teacher', 'student'):
         style_portal_background()
-    masthead()
+        masthead()
     match st.session_state['login_type']:
         case 'teacher':
             teacher_screen()

@@ -49,38 +49,7 @@
 .st-key-site_header p { margin: 0; color: var(--ink); }
 .st-key-site_header strong { font-size: clamp(1rem, 2.5vw, 1.22rem); }
 
-.campus-hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border-radius: 1.25rem;
-    margin-bottom: clamp(.35rem, 1.6vw, 1.15rem);
-    box-shadow: 0 14px 38px #162a4324;
-    animation: panel-enter .55s ease-out both;
-}
-
-.campus-hero img {
-    display: block;
-    width: 100%;
-    height: clamp(17rem, 34vw, 28rem);
-    object-fit: cover;
-    object-position: center 61%;
-}
-
-.campus-hero h1.campus-title {
-    position: absolute;
-    inset: 0;
-    align-content: end;
-    margin: 0;
-    padding: clamp(1.35rem, 5vw, 3.5rem);
-    background: linear-gradient(0deg, #0d1930ef, #16254165 40%, transparent 72%);
-    color: white;
-    font-size: clamp(2.25rem, 6vw, 5rem);
-    line-height: .98;
-    letter-spacing: -.045em;
-}
-
-.st-key-entry_teacher, .st-key-entry_student, .st-key-access_panel {
+.st-key-access_panel {
     padding: clamp(1rem, 3vw, 1.8rem);
     border: 1px solid var(--line);
     border-radius: 1rem;
@@ -89,17 +58,8 @@
     animation: panel-enter .45s ease-out both;
 }
 
-.st-key-entry_teacher { animation-delay: .08s; }
-
-.st-key-entry_student, .st-key-entry_teacher {
-    height: 100%;
-    border-top: 4px solid var(--accent);
-    transition: border-color .2s, box-shadow .2s, transform .2s;
-}
-
-.st-key-entry_student { border-top-color: #244d7e; }
 .st-key-access_panel { max-width: 46rem; margin-inline: auto; }
-[data-testid="stMain"] :is(h1, h2, h3):not(.campus-title) { letter-spacing: -.035em; }
+[data-testid="stMain"] :is(h1, h2, h3) { letter-spacing: -.035em; }
 [data-testid="stMain"] [data-testid="stButton"] button {
     min-height: 2.75rem;
     border-radius: .65rem;
@@ -124,10 +84,6 @@
 }
 
 @media (hover: hover) {
-    .st-key-entry_student:hover, .st-key-entry_teacher:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px #172f581a;
-    }
     [data-testid="stButton"] button:hover:not(:disabled) {
         transform: translateY(-2px);
         box-shadow: 0 4px 10px #172f581c;
@@ -139,15 +95,76 @@
     .st-key-site_header { min-height: 4.5rem; }
     .st-key-site_header::before { inset-inline-start: 40%; background-position: center, 37% 52%; }
     .st-key-site_header [data-testid="stImage"] img { width: 50px; }
-    .campus-hero img { object-position: 33% 63%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .st-key-site_header, .campus-hero, .st-key-entry_teacher, .st-key-entry_student, .st-key-access_panel {
+    .st-key-site_header, .st-key-access_panel {
         animation: none;
     }
-    .st-key-entry_teacher, .st-key-entry_student, [data-testid="stMain"] [data-testid="stButton"] button {
+    [data-testid="stMain"] [data-testid="stButton"] button {
         transition: none;
         transform: none !important;
     }
+}
+
+/* Welcome page */
+.stApp:has(.st-key-campus_welcome) {
+    background:
+        linear-gradient(135deg, #071628a6, #14273e60 60%, #071628b3),
+        var(--welcome-photo, none) center 53% / cover no-repeat,
+        #12243b;
+}
+
+[data-testid="stMain"]:has(.st-key-campus_welcome) > .block-container {
+    padding-top: clamp(4.25rem, 14vh, 9rem);
+}
+
+.st-key-campus_welcome {
+    isolation: isolate;
+    color: #fff;
+    background: #0b1b31dc;
+    border: 1px solid #ffffff45;
+    border-radius: 1.5rem;
+    padding: clamp(.9rem, 4vw, 2.75rem);
+    box-shadow: 0 18px 52px #04102170;
+    animation: panel-enter .5s ease-out both;
+}
+
+.st-key-welcome_intro { padding: clamp(.75rem, 2vw, 1.5rem); }
+.st-key-welcome_intro img { border-radius: 50%; }
+.st-key-welcome_intro p { color: #e6eef8; }
+.st-key-welcome_intro h1 {
+    color: #fff;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.05;
+    padding-block: 0;
+}
+
+.st-key-welcome_access {
+    background: #fff;
+    border-radius: 1rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.st-key-welcome_access p { color: #344964; }
+.st-key-welcome_access h3 { padding-top: 0; }
+
+[data-testid="stMain"]:has(.st-key-campus_welcome) .creator-credit {
+    color: #fff;
+    background: #0b1b31e8;
+    border: 1px solid #ffffff35;
+    border-radius: .65rem;
+    padding: .6rem 1rem;
+    width: fit-content;
+}
+
+@media (max-width: 700px) {
+    .st-key-campus_welcome [data-testid="stHorizontalBlock"] { flex-direction: column; }
+    .st-key-campus_welcome [data-testid="stColumn"] { width: 100% !important; flex: auto !important; }
+    [data-testid="stMain"]:has(.st-key-campus_welcome) > .block-container { padding-top: 3.5rem; }
+    .st-key-welcome_intro img { width: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-key-campus_welcome { animation: none; }
 }
