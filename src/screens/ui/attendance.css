@@ -146,8 +146,13 @@
     padding: clamp(1rem, 3vw, 1.75rem);
 }
 
-.st-key-welcome_access p { color: #344964; }
-.st-key-welcome_access h3 { padding-top: 0; }
+.st-key-welcome_access { color: var(--ink); }
+.st-key-welcome_access :is(h2, h3) {
+    color: var(--ink);
+    padding-top: 0;
+}
+.st-key-welcome_access [data-testid="stMarkdownContainer"] > p { color: #344964; }
+.st-key-welcome_access [data-testid="stButton"] button p { color: inherit; }
 
 [data-testid="stMain"]:has(.st-key-campus_welcome) .creator-credit {
     color: #fff;
