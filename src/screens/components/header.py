@@ -16,3 +16,10 @@ def masthead():
 def header_dashboard():
     role = st.session_state.login_type
     st.title("Student Portal" if role == "student" else "Teacher Portal")
+
+def access_heading():
+    with st.container(key="access_heading"):
+        if st.button("Back to home", icon=":material/arrow_back:", key="loginbackbtn"):
+            st.session_state.login_type = None
+            st.rerun()
+        header_dashboard()

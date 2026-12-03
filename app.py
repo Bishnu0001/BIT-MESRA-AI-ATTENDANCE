@@ -6,7 +6,8 @@ from src.screens.student_screen import student_screen
 
 
 from src.screens.components.header import LOGO, masthead
-from src.screens.ui.base_layout import style_base_layout, style_portal_background
+from src.screens.ui.base_layout import style_base_layout
+from src.screens.ui.abstract_background import style_abstract_background
 
 
 def main():
@@ -19,8 +20,8 @@ def main():
         st.session_state['login_type'] = None
 
     style_base_layout()
+    style_abstract_background()
     if st.session_state.login_type in ('teacher', 'student'):
-        style_portal_background()
         masthead()
     match st.session_state['login_type']:
         case 'teacher':

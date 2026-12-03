@@ -1,7 +1,7 @@
 import streamlit as st
 
 
-from src.screens.components.header import header_dashboard
+from src.screens.components.header import access_heading, header_dashboard
 from PIL import Image, ImageOps
 import numpy as np
 from src.screens.pipelines.face_pipeline import predict_attendance, get_face_embeddings, train_classifier
@@ -108,13 +108,7 @@ def student_screen():
         student_dashboard()
         return
     
-    c1, c2 = st.columns(2, vertical_alignment='center', gap='xxlarge')
-    with c1:
-        header_dashboard()
-    with c2:
-        if st.button("", icon=":material/arrow_back:", help="Back to home", key="loginbackbtn"):
-            st.session_state['login_type'] = None
-            st.rerun()
+    access_heading()
 
     with st.container(border=True, key="access_panel"):
         st.subheader("Face sign-in")
