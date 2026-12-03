@@ -1,8 +1,8 @@
 import streamlit as st
 
 from src.screens.attendance_home import home_screen
-from src.screens.teacher_screen import teacher_screen
-from src.screens.student_screen import student_screen 
+from src.screens.teacher_portal import teacher_screen
+from src.screens.student_portal import student_screen
 
 
 from src.screens.components.header import LOGO, masthead
@@ -32,7 +32,7 @@ def main():
 
         case 'student':
             student_screen()
-        
+
         case None:
             home_screen()
 
