@@ -290,12 +290,12 @@ def teacher_screen_login():
     access_heading()
 
     with st.container(border=True, key="access_panel"):
-        st.subheader("Teacher sign-in")
+        st.subheader("Sign in to your account")
 
 
-        teacher_username = st.text_input("Enter username", placeholder='ananyaroy')
+        teacher_username = st.text_input("Username", placeholder="Enter your username")
 
-        teacher_pass = st.text_input("Enter password", type='password', placeholder="Enter password")
+        teacher_pass = st.text_input("Password", type="password", placeholder="Enter your password")
 
         st.divider()
 
@@ -309,10 +309,10 @@ def teacher_screen_login():
                     time.sleep(1)
                     st.rerun()
                 else:
-                    st.error("Invalid username and password combo")
+                    st.error("The username or password is incorrect.")
 
         with btnc2:
-            if st.button('Register Instead', type="primary", icon=':material/passkey:', width='stretch'):
+            if st.button('Create an account', type="primary", icon=':material/passkey:', width='stretch'):
                 st.session_state.teacher_login_type = 'register'
 
 
@@ -337,15 +337,15 @@ def teacher_screen_register():
 
 
     with st.container(border=True, key="access_panel"):
-        st.header('Register your teacher profile')
+        st.header('Create a teacher account')
 
 
     
-        teacher_username = st.text_input("Enter username", placeholder='Bishnu101')
+        teacher_username = st.text_input("Username", placeholder="Choose a username")
 
-        teacher_name = st.text_input("Enter name", placeholder='Bishnu Kumar')
+        teacher_name = st.text_input("Full name", placeholder="Enter your full name")
 
-        teacher_pass = st.text_input("Enter password", type='password', placeholder="Enter password")
+        teacher_pass = st.text_input("Password", type="password", placeholder="Enter your password")
 
         teacher_pass_confirm = st.text_input("Confirm your password", type='password', placeholder="Enter password")
 

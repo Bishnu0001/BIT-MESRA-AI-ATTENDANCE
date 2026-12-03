@@ -6,7 +6,7 @@ from src.screens.student_screen import student_screen
 
 
 from src.screens.components.header import LOGO, masthead
-from src.screens.ui.base_layout import style_base_layout
+from src.screens.ui.base_layout import campus_photo, style_base_layout
 from src.screens.ui.abstract_background import style_abstract_background
 
 
@@ -20,9 +20,12 @@ def main():
         st.session_state['login_type'] = None
 
     style_base_layout()
-    style_abstract_background()
     if st.session_state.login_type in ('teacher', 'student'):
+        texture = campus_photo("portal-paper.jpg")
+        st.html(f'<style>.stApp {{ --portal-texture: url("{texture}"); }}</style>')
         masthead()
+    else:
+        style_abstract_background()
     match st.session_state['login_type']:
         case 'teacher':
             teacher_screen()

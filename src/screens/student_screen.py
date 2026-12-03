@@ -111,10 +111,10 @@ def student_screen():
     access_heading()
 
     with st.container(border=True, key="access_panel"):
-        st.subheader("Face sign-in")
+        st.subheader("Sign in with your face")
     
         show_registration = False
-        photo_source = st.camera_input("Position your face in the center")
+        photo_source = st.camera_input("Center your face in the camera frame")
 
         if photo_source:
             with Image.open(photo_source) as photo:
@@ -145,10 +145,10 @@ def student_screen():
                         show_registration = True
         if show_registration:
             with st.container(border=True):
-                st.header('Register new Profile')
+                st.header('Create a student profile')
                 new_name = st.text_input("Enter your name", placeholder='E.g. Hamza Rizvi')
 
-                st.subheader('Optional : Voice Enrollment')
+                st.subheader('Voice enrollment (optional)')
                 st.info("Enroll your for voice only attendance")
 
 

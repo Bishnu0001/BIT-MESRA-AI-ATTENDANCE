@@ -301,3 +301,39 @@
     .st-key-welcome_intro { flex-wrap: nowrap; }
     .st-key-welcome_intro p { font-size: .8rem; }
 }
+
+/* Student and Teacher portal typography and paper backdrop */
+.stApp:has(.st-key-site_header) {
+    --portal-font: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(180deg, #edf7fc60, #f3f8fcdf 100%),
+                var(--portal-texture, none) center top / cover no-repeat fixed,
+                #e3f0f8;
+}
+
+.stApp:has(.st-key-site_header) :is(h1, h2, h3, h4, p, label, input) {
+    font-family: var(--portal-font);
+}
+
+.stApp:has(.st-key-site_header) :is(h1, h2, h3, h4) {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.18;
+}
+
+.stApp:has(.st-key-site_header) .st-key-site_header::before {
+    background: linear-gradient(90deg, #fff 12%, #ffffffd9 42%, #ffffff26),
+                var(--portal-texture, none) center / cover no-repeat;
+}
+
+.st-key-access_panel {
+    background: #fff;
+    border-color: #cbdde9;
+    box-shadow: 0 12px 32px #16374f16;
+}
+
+.st-key-access_panel label p { font-weight: 600; }
+
+@media (max-width: 700px) {
+    .stApp:has(.st-key-site_header) { background-attachment: scroll; }
+}
