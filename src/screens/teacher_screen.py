@@ -50,29 +50,23 @@ def teacher_dashboard():
 
     if "current_teacher_tab" not in st.session_state:
         st.session_state.current_teacher_tab = 'take_attendance'
-    tab1, tab2, tab3 = st.columns(3)
-
-
-    with tab1:
-        type1 = "primary" if st.session_state.current_teacher_tab == 'take_attendance' else "tertiary"
-        if st.button('Take Attendance',type=type1, width='stretch', icon=':material/ar_on_you:'):
-            st.session_state.current_teacher_tab = 'take_attendance'
-            st.rerun()
-
-    with tab2:
-        type2 = "primary" if st.session_state.current_teacher_tab == 'manage_subjects' else "tertiary"
-        if st.button('Manage Subjects', type=type2, width='stretch', icon=':material/book_ribbon:'):
-            st.session_state.current_teacher_tab = 'manage_subjects'
-            st.rerun()
-
-    with tab3:
-        type3 = "primary" if st.session_state.current_teacher_tab == 'attendance_records' else "tertiary"
-        if st.button('Attendance Records',type=type3, width='stretch', icon=':material/cards_stack:'):
-            st.session_state.current_teacher_tab = 'attendance_records'
-            st.rerun()
-
-
-    st.divider()
+    sections = (
+        ("take_attendance", "Take Attendance", "how_to_reg"),
+        ("manage_subjects", "Manage Subjects", "book_ribbon"),
+        ("attendance_records", "Attendance Records", "assessment"),
+    )
+    with st.container(key="teacher_navigation"):
+        for column, (section, label, icon) in zip(st.columns(3), sections):
+            with column:
+                if st.button(
+                    label,
+                    key=f"teacher_nav_{section}",
+                    type="primary" if st.session_state.current_teacher_tab == section else "secondary",
+                    width="stretch",
+                    icon=f":material/{icon}:",
+                ):
+                    st.session_state.current_teacher_tab = section
+                    st.rerun()
 
     if st.session_state.current_teacher_tab == "take_attendance":
         teacher_tab_take_attendance()

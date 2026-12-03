@@ -57,10 +57,24 @@ def student_dashboard():
             stats_map[sid]['attended'] += 1
 
 
+    # Older enrollment records may list the same course more than once.
+    courses = {row["subjects"]["subject_id"]: row["subjects"] for row in subjects}
+    if not courses:
+        st.info("You have no enrolled subjects yet. Use Enroll in Subject to add one.")
+        return
+
+    query = st.text_input("Find an enrolled subject", placeholder="Search by name, code or section")
+    search = query.strip().casefold()
+    visible_courses = [
+        course for course in courses.values()
+        if any(search in str(course[field]).casefold() for field in ("name", "subject_code", "section"))
+    ]
+    if not visible_courses:
+        st.info("No enrolled subjects match your search.")
+        return
+
     cols = st.columns(2)
-    # A course can appear more than once in older enrollment records.
-    courses = {row['subjects']['subject_id']: row['subjects'] for row in subjects}
-    for i, sub in enumerate(courses.values()):
+    for i, sub in enumerate(visible_courses):
         sid = sub['subject_id']
 
 

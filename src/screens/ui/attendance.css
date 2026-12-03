@@ -190,3 +190,47 @@
 @media (prefers-reduced-motion: reduce) {
     .st-key-hero_student, .st-key-hero_teacher { animation: none; }
 }
+
+/* Portal interactions */
+.st-key-teacher_navigation {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    padding: .65rem;
+    margin-bottom: .75rem;
+}
+
+.st-key-teacher_navigation button {
+    min-height: 3rem;
+    white-space: normal;
+}
+
+.course-card {
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid #3169a5;
+    border-radius: .85rem;
+    padding: 1rem 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.course-card h3 { margin: 0; padding: 0; color: var(--ink); font-size: 1.25rem; }
+.course-card p { margin: .4rem 0 0; color: var(--muted); }
+.course-metrics { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .8rem 0 0; }
+.course-metrics li { background: #edf3fa; color: var(--ink); border-radius: .5rem; padding: .35rem .65rem; }
+.course-metrics strong { margin-right: .2rem; }
+.st-key-access_panel :is(input, button) { font-size: 1rem; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .st-key-hero_student, .st-key-hero_teacher { transition: box-shadow .2s, border-color .2s; }
+    :is(.st-key-hero_student, .st-key-hero_teacher):hover {
+        box-shadow: 0 12px 26px #08122542;
+        border-color: #ffffffb0;
+    }
+}
+
+:is(.st-key-hero_student, .st-key-hero_teacher):focus-within {
+    outline: 2px solid #3575b5;
+    outline-offset: 3px;
+}
