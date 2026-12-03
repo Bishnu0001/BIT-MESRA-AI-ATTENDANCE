@@ -245,9 +245,8 @@
 
 .stApp:has(.st-key-campus_welcome) {
     background:
-        linear-gradient(130deg, #07141b94, #101b25ad),
-        var(--attendance-texture, none) center / cover no-repeat fixed,
-        #15242a;
+        var(--home-texture, none) 35% center / cover no-repeat fixed,
+        #c9edf3;
 }
 
 .st-key-campus_welcome {
@@ -336,4 +335,44 @@
 
 @media (max-width: 700px) {
     .stApp:has(.st-key-site_header) { background-attachment: scroll; }
+}
+
+/* Homepage portal buttons */
+.st-key-hero_student { --button-ink: #103d3a; --button-surface: #d8faf1; }
+.st-key-hero_teacher { --button-ink: #572b17; --button-surface: #fff0db; }
+
+.st-key-campus_welcome :is(.st-key-hero_student, .st-key-hero_teacher) [data-testid="stButton"] button {
+    position: relative;
+    min-height: 3.15rem;
+    padding-inline: 1rem 2.6rem;
+    justify-content: flex-start;
+    background: linear-gradient(115deg, #fff, var(--button-surface));
+    color: var(--button-ink);
+    border: 1px solid #ffffffad;
+    border-radius: .75rem;
+    box-shadow: 0 3px 12px #07141b33;
+}
+
+.st-key-campus_welcome :is(.st-key-hero_student, .st-key-hero_teacher) [data-testid="stButton"] button p {
+    font-weight: 700;
+}
+
+.st-key-campus_welcome :is(.st-key-hero_student, .st-key-hero_teacher) [data-testid="stButton"] button::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1.15rem;
+    top: calc(50% - .25rem);
+    width: .5rem;
+    height: .5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+    .st-key-campus_welcome :is(.st-key-hero_student, .st-key-hero_teacher) [data-testid="stButton"] button:hover {
+        background: var(--button-surface);
+        color: var(--button-ink);
+        box-shadow: 0 6px 16px #07141b52;
+    }
 }
